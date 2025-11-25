@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoMarket - Productos Orgánicos</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Toast personalizado */
+    .toast-message {
+      transition: all 0.3s ease;
+      opacity: 0.9;
+    }
+    .toast-message:hover {
+      opacity: 1;
+    }
+
+    /* Oscurecer imágenes del carrusel para resaltar el texto */
+    .carousel-item img {
+      filter: brightness(60%);
+    }
+  </style>
+</head>
+<body>
+
+<!-- encabezado -->
+<nav class="navbar navbar-expand-lg bg-light shadow-sm py-2 fixed-top">
+  <div class="container-fluid">
+
+    <a class="navbar-brand fw-bold text-success d-flex align-items-center" href="index.html">
+      <img src="Fondo y Logo/logo.png" width="60px" class="me-2"><span class="eco-text">EcoMarket</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuEco">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menuEco">
+      <div class="dropdown me-3">
+        <button class="btn btn-outline-success dropdown-toggle" data-bs-toggle="dropdown">
+          Categorías
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="productos.html">Frutas</a></li>
+          <li><a class="dropdown-item" href="productos.html">Verduras</a></li>
+          <li><a class="dropdown-item" href="productos.html">Cereales y Granos</a></li>
+          <li><a class="dropdown-item" href="productos.html">Envasados</a></li>
+          <li><a class="dropdown-item" href="productos.html">Otros</a></li>
+        </ul>
+      </div>
+<form class="d-flex flex-grow-1 me-3">
+        <input class="form-control rounded-pill px-4" id="buscador" type="search" placeholder="Buscar en EcoMarket">
+        <button class="btn btn-success rounded-circle ms-2" type="button" onclick="buscarProducto()">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+      
+
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item me-3 d-flex align-items-center">
+  <a class="nav-link" id="btn-login" href="formulario.html" style="cursor:pointer;font-weight: bold;">Iniciar sesión</a>
+  <span id="flecha-login" style="margin-left:6px; font-size:14px; cursor:pointer;">▼</span>
+</li>
+
+        <li class="nav-item me-3">
+          <i class="bi bi-heart fs-4" id="icon-heart" style="cursor:pointer;"></i>
+        </li>
+        <li class="nav-item me-2">
+          <i class="bi bi-cart3 fs-4" id="btn-carrito" style="cursor:pointer;"></i>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div style="margin-top: 100px;"></div>
+
+<!-- CARRUSEL DETRÁS DEL TÍTULO -->
+<div id="carouselEco" class="carousel slide" data-bs-ride="carousel" style="position: relative; top: -20px; ">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img , src="Fondo y Logo/carrusel 1.png" class="d-block w-100" alt="Imagen 1">
+    </div>
+    <div class="carousel-item">
+      <img src="Fondo y Logo/carrusel 2.png" class="d-block w-100" alt="Imagen 2">
+    </div>
+    <div class="carousel-item">
+      <img src="Fondo y Logo/carrusel 3.png" class="d-block w-100" alt="Imagen 3">
+    </div>
+  </div>
+</div>
+
+<!-- TÍTULO SUPERPUESTO -->
+<div class="position-relative text-center" style="margin-top: -150px; margin-bottom: 90px;">
+  <h2 class="text-white fw-bold display-3 typing">PRODUCTOS DESTACADOS</h2>
+</div>
+
+<style>
+.typing {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: .15em solid orange;
+  animation: typingPause 4s steps(22) infinite, blink 0.75s step-end infinite;
+}
+
+/* Animación escritura → pausa → borrado → espera */
+@keyframes typingPause {
+  0% { width: 0; }         /* Comienza vacío */
+  20% { width: 22ch; }     /* Escribe todo rápidamente */
+  70% { width: 22ch; }     /* Mantiene el texto visible (pausa ~10s proporcional al total) */
+  100% { width: 0; }       /* Borra para repetir */
+}
+
+/* Cursor parpadeante */
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+</style>
+<!-- PRODUCTOS DESTACADOS -->
+<section class="container mt-5">
+  <div class="row g-4" id="listaProductosIndex">
+    <!-- Productos se cargarán vía JS -->
+  </div>
+  
+  <div class="text-center mt-4">
+    <a href="productos.html" class="btn btn-outline-success px-4 py-2">Ver más productos</a>
+  </div>
+</section>
+
+<footer class="bg-success text-white text-center p-3 mt-5">
+  © 2025 EcoMarket | Productos 100% Orgánicos
+</footer>
+
+<!-- Contenedor para toast -->
+<div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999;"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="Js/usuario.js"></script>
+<script src="Js/script.js"></script>
+
+
+</body>
+</html>
+
+
+
+
