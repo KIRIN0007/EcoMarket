@@ -1,0 +1,203 @@
+/*encabezado*/
+nav.navbar {
+  border: 3px solid #000000; /* Bordes alrededor completo */
+  border-radius: 1px; /* Opcional: bordes redondeados */
+}
+/*logo*/
+.eco-text {
+  font-size: 3rem;
+  color: #28a745;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.eco-text:hover {
+  color: #1e7e34;
+  transform: scale(1.1);}
+
+
+/*simbolo de busqueda*/
+.navbar .form-control {
+  height: 45px;
+  transition: all 0.3s ease;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+.navbar .form-control:focus {
+  transform: scale(1.05); 
+  border-color: #28a745; 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.navbar .btn.rounded-circle {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: palpitarBtn 1.5s infinite;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.navbar .btn.rounded-circle:hover {
+  background-color: #218838;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+@keyframes palpitarBtn {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.05); }
+  50% { transform: scale(1.1); }
+  75% { transform: scale(1.05); }
+}
+.navbar .btn.rounded-circle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255,255,255,0.2);
+  transform: skewX(-25deg);
+  transition: all 0.5s;
+}
+
+.navbar .btn.rounded-circle:hover::after {
+  left: 125%;
+  transition: all 0.5s;
+}
+/*corazon*/
+.card img {
+  height: 200px;
+  object-fit: cover;
+}
+#heartIcon {
+  transition: 0.3s;   /* suave animación */
+
+}
+/*boton categorias*/
+.btn-outline-success.dropdown-toggle {
+  background-color: #ffffff;
+  border: 2px solid #28a745;
+  color: #28a745;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 8px 18px;
+  transition: all 0.5s ease-in-out;
+}
+
+.btn-outline-success.dropdown-toggle:hover {
+  background-color: #28a745;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 12px rgba(40, 167, 69, 0.4);
+}
+.dropdown-menu .dropdown-item {
+  padding: 10px 18px;
+  font-weight: 500;
+  transition: all 0.5s ease-in-out;
+  border-radius: 6px;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: rgba(40, 167, 69, 0.15);
+  color: #1e7e34;
+  transform: translateX(10px);
+  font-weight: 600;
+}
+/*Productos destacados*/
+.typing {
+  overflow: hidden;            /* Oculta el exceso de texto */
+  white-space: nowrap;         /* No permite saltos de línea */
+  border-right: .15em solid orange; /* Cursor */
+  animation: typing 3s steps(22), blink 0.75s step-end infinite;
+}
+
+
+/*boton agregar al carrito*/
+.btn-success {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+  background-color: #28a745;
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.btn-success:active {
+  transform: scale(0.95);
+}
+
+.btn-success::after {
+  content: "";
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  top: 50%;
+  left: 50%;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s, opacity 0.5s;
+}
+
+.btn-success:active::after {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+}
+
+/*ver mas productos*/
+/* Botón Ver más productos con animación llamativa */
+#listaProductosIndex + .text-center .btn-outline-success {
+  position: relative;
+  overflow: hidden;
+  font-weight: 600;
+  color: #28a745;
+  border: 2px solid #28a745;
+  transition: all 0.3s ease;
+  animation: rebote 2s infinite; /* Rebote suave continuo */
+}
+
+/* Hover: resplandor y efecto de luz */
+#listaProductosIndex + .text-center .btn-outline-success:hover {
+  color: #fff;
+  background: linear-gradient(45deg, #27ae60, #2ecc71, #1abc9c);
+  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.6), 0 0 20px rgba(46, 204, 113, 0.6);
+  transform: scale(1.1) rotate(-2deg);
+}
+
+/* Rebote suave continuo */
+@keyframes rebote {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Brillo animado tipo resplandor */
+#listaProductosIndex + .text-center .btn-outline-success::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255,255,255,0.2);
+  transform: skewX(-25deg);
+  transition: all 0.5s;
+}
+
+#listaProductosIndex + .text-center .btn-outline-success:hover::after {
+  left: 125%;
+  transition: all 0.5s;
+}
+
+
+
+

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Market - Registro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/formulario.css">
+</head>
+<body>
+  <div class="bg-animation"></div> <!-- Fondo animado agregado -->
+
+  <div class="form-container animate-form" id="formulario">
+    <h2 class="titulo-animado">EcoMarket - Registro</h2>
+    <form id="registroForm">
+
+      <input type="text" id="nombre" class="form-control" placeholder="Ingresa tus nombres" required>
+      <input type="text" placeholder="Ingresa tus apellidos" required>
+
+      <input type="email" placeholder="ejemplo@gmail.com" required>
+
+      <div class="phone-box">
+  <div class="flag-box">
+    <img src="https://flagcdn.com/w40/pe.png" alt="Perú" class="flag-pe">
+  </div>
+
+  <div class="code-box">+51</div>
+
+  <input type="tel" class="phone-input"
+    placeholder="999999999"
+    pattern="\d{9}"
+    maxlength="9"
+    required>
+</div>
+
+
+      <select required>
+        <option value="">Selecciona tu género</option>
+        <option value="masculino">Masculino</option>
+        <option value="femenino">Femenino</option>
+      </select>
+
+      <button type="submit" class="btn-animado">Enviar 🚀</button>
+      <button onclick="window.location.href='index.html'"class="btn-inicio">Volver al inicio</button>
+      <button onclick="window.location.href='productos.html'" class="btn-producto">Seguir viendo los productos</button>
+      <button onclick="window.location.href='pago.html'" class="btn-pagar">Pagar 💵</button>
+    </form>
+  </div>
+
+  <div class="success-container animate-success" id="exito">
+    <h2>✔ Registro Exitoso</h2>
+    <p>Gracias por registrarte en Eco Market 🌱</p>
+
+    <button onclick="window.location.href='index.html'" class="btn btn-primary mt-2">Volver al inicio</button>
+    <button onclick="window.location.href='carrito.html'" class="btn btn-primary mt-2">Volver al carrito</button>
+    <button onclick="window.location.href='pago.html'" class="btn btn-primary mt-2">Pagar</button>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="Js/formulario.js"></script>
+</body>
+</html>

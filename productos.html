@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos - EcoMarket</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/productos.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-light shadow-sm py-2 fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold text-success d-flex align-items-center" href="index.html">
+      <img src="Fondo y Logo/logo.png" width="60px" class="me-2"><span class="eco-text">EcoMarket</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuEco">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuEco">
+      <form class="d-flex flex-grow-1 me-3">
+        <input class="form-control rounded-pill px-4" id="buscador" type="search" placeholder="Buscar en EcoMarket">
+        <button class="btn btn-success rounded-circle ms-2" type="button" onclick="buscarProducto()">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item me-3 d-flex align-items-center">
+  <a class="nav-link" id="btn-login" href="formulario.html" style="cursor:pointer;font-weight: bold;">Iniciar sesión</a>
+  <span id="flecha-login" style="margin-left:6px; font-size:14px; cursor:pointer;">▼</span>
+</li>
+        <li class="nav-item me-3">
+          <i class="bi bi-heart fs-4" id="icon-heart" style="cursor:pointer;"></i>
+        </li>
+        <li class="nav-item me-2">
+          <i class="bi bi-cart3 fs-4" id="btn-carrito" style="cursor:pointer;"></i>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div style="margin-top: 120px;"></div>
+<div class="container mt-4">
+
+  
+  <div class="container text-center my-3" >
+    <button class="btn btn-secondary mb-1" onclick="mostrarTodo()">Mostrar Todo</button>
+    <button class="btn btn-success m-1" onclick="mostrarCategoria('frutas')">Frutas</button>
+    <button class="btn btn-success m-1" onclick="mostrarCategoria('verduras')">Verduras</button>
+    <button class="btn btn-success m-1" onclick="mostrarCategoria('cereales')">Cereales y Granos</button>
+    <button class="btn btn-success m-1" onclick="mostrarCategoria('envasados')">Envasados</button>
+    <button class="btn btn-success m-1" onclick="mostrarCategoria('otros')">Otros</button>
+  </div>
+
+  <!-- FRUTAS -->
+<h2 class="text-success mt-4" >
+  <strong style="color:#ff6f61;-webkit-text-stroke-width: 1.5px;-webkit-text-stroke-color: black ;font-size: 50px; font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif  ;letter-spacing: 2.8px;">Frutas</strong>
+</h2>
+<div class="row g-4 categoria" id="frutas">
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/manzana.jpg" class="card-img-top"><div class="card-body text-center"><h5>Manzana</h5><p>S/ 6.00</p><button class="btn btn-primary" onclick="verDetalle('Manzana',6,'manzana.jpg','Zona: Lima | Crujiente, dulce y llena de antioxidantes. Perfecta para snacks saludables o jugos refrescantes. ¡Tu aliada para cuidar la piel y la digestión! 😍🍎')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/banana.jpg" class="card-img-top"><div class="card-body text-center"><h5>Plátano</h5><p>S/ 4.00</p><button class="btn btn-primary" onclick="verDetalle('Plátano',4,'banana.jpg','Zona: Ica | Ultra energético y rico en potasio. Ideal para deportistas, batidos y desayunos power 💪🍌')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/fresas.jpg" class="card-img-top"><div class="card-body text-center"><h5>Fresas</h5><p>S/ 8.00</p><button class="btn btn-primary" onclick="verDetalle('Fresas',8,'fresas.jpg','Zona: Junín | Dulces, jugosas y antioxidantes. Perfectas para postres, yogurt y smoothie bowls. ¡Sabor que enamora! 🍓✨')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/naranja.jpg" class="card-img-top"><div class="card-body text-center"><h5>Naranja</h5><p>S/ 5.50</p><button class="btn btn-primary" onclick="verDetalle('Naranja',5.5,'naranja.jpg','Zona: Lima | Riquísima en vitamina C para fortalecer defensas. Dulce, jugosa y perfecta para jugos naturales. 🍊🛡️')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/piña.jpg" class="card-img-top"><div class="card-body text-center"><h5>Piña</h5><p>S/ 7.00</p><button class="btn btn-primary" onclick="verDetalle('Piña',7,'piña.jpg','Zona: Piura | Refrescante y tropical. Contiene bromelina que mejora la digestión. Ideal para dietas detox 🍍💧')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/papaya.jpg" class="card-img-top"><div class="card-body text-center"><h5>Papaya</h5><p>S/ 6.80</p><button class="btn btn-primary" onclick="verDetalle('Papaya',6.8,'papaya.jpg','Zona: Amazonas | Suave, dulce y excelente para el estómago. Rica en Vitamina A para piel radiante ✨🥭')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/mango.jpg" class="card-img-top"><div class="card-body text-center"><h5>Mango</h5><p>S/ 9.00</p><button class="btn btn-primary" onclick="verDetalle('Mango',9,'mango.jpg','Zona: Lambayeque | Dulzura tropical irresistible. Ideal para helados, jugos, ensaladas y postres gourmet 🥭🔥')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/sandia.jpg" class="card-img-top"><div class="card-body text-center"><h5>Sandía</h5><p>S/ 12.00</p><button class="btn btn-primary" onclick="verDetalle('Sandía',12,'sandia.jpg','Zona: Lima | Súper hidratante, ligera y refrescante. Perfecta para el calor y dietas saludables 💦🍉')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/uva.jpg" class="card-img-top"><div class="card-body text-center"><h5>Uva</h5><p>S/ 10.00</p><button class="btn btn-primary" onclick="verDetalle('Uva',10,'uva.jpg','Zona: Ica | Dulces y antioxidantes naturales. Mejora circulación y energía. ¡Irresistibles! 🍇❤️')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/melon.jpg" class="card-img-top"><div class="card-body text-center"><h5>Melón</h5><p>S/ 11.00</p><button class="btn btn-primary" onclick="verDetalle('Melón',11,'melon.jpg','Zona: Lambayeque | Dulce, aromático y lleno de agua natural. Ideal para jugos fríos y ensaladas tropicales 🧊🍈')">Ver detalles</button></div></div></div>
+</div>
+
+<!-- VERDURAS -->
+<h2 class="text-success mt-4">
+  <strong style="color:#7dcf6c;-webkit-text-stroke-width: 1.5px;-webkit-text-stroke-color: black ;font-size: 50px; font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif  ;letter-spacing: 2.8px;">
+    Verduras
+  </strong>
+</h2>
+
+<div class="row g-4 categoria" id="verduras">
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/zanahoria.jpg" class="card-img-top"><div class="card-body text-center"><h5>Zanahoria</h5><p>S/ 3.00</p><button class="btn btn-primary" onclick="verDetalle('Zanahoria',3,'zanahoria.jpg','Zona: Lima | Rica en Vitamina A, ayuda a mejorar la visión y fortalece el sistema inmunológico.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/lechuga.jpg" class="card-img-top"><div class="card-body text-center"><h5>Lechuga</h5><p>S/ 2.50</p><button class="btn btn-primary" onclick="verDetalle('Lechuga',2.5,'lechuga.jpg','Zona: Lima | Alta en fibra, ideal para bajar de peso y mejorar la digestión.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/tomate.jpg" class="card-img-top"><div class="card-body text-center"><h5>Tomate</h5><p>S/ 4.80</p><button class="btn btn-primary" onclick="verDetalle('Tomate',4.8,'tomate.jpg','Zona: Arequipa | Fuente natural de licopeno, antioxidante que cuida el corazón y la piel.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/cebolla.jpg" class="card-img-top"><div class="card-body text-center"><h5>Cebolla</h5><p>S/ 3.40</p><button class="btn btn-primary" onclick="verDetalle('Cebolla',3.4,'cebolla.jpg','Zona: Lima | Rica en antioxidantes, ayuda a fortalecer defensas y mejorar la circulación.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/brocoli.jpg" class="card-img-top"><div class="card-body text-center"><h5>Brócoli</h5><p>S/ 7.00</p><button class="btn btn-primary" onclick="verDetalle('Brócoli',7,'brocoli.jpg','Zona: Lima | Alto en vitamina K y calcio, fortalece los huesos y ayuda a prevenir enfermedades.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/coliflor.jpg" class="card-img-top"><div class="card-body text-center"><h5>Coliflor</h5><p>S/ 6.00</p><button class="btn btn-primary" onclick="verDetalle('Coliflor',6,'coliflor.jpg','Zona: Lima | Excelente para dietas, baja en calorías y rica en vitamina C que fortalece el sistema inmune.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/espinaca.jpg" class="card-img-top"><div class="card-body text-center"><h5>Espinaca</h5><p>S/ 4.00</p><button class="btn btn-primary" onclick="verDetalle('Espinaca',4,'espinaca.jpg','Zona: Junín | Gran fuente de hierro, ideal para aumentar energía y prevenir la anemia.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/ajo.jpg" class="card-img-top"><div class="card-body text-center"><h5>Ajo</h5><p>S/ 5.00</p><button class="btn btn-primary" onclick="verDetalle('Ajo',5,'ajo.jpg','Zona: Lima | Antibacteriano natural, ayuda a reducir la presión arterial y fortalecer el corazón.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/camote.jpg" class="card-img-top"><div class="card-body text-center"><h5>Camote</h5><p>S/ 4.50</p><button class="btn btn-primary" onclick="verDetalle('Camote',4.5,'camote.jpg','Zona: Cusco | Rico en vitamina A y energía saludable, ideal para deportistas y niños.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/apio.jpg" class="card-img-top"><div class="card-body text-center"><h5>Apio</h5><p>S/ 3.50</p><button class="btn btn-primary" onclick="verDetalle('Apio',3.5,'apio.jpg','Zona: Lima | Alto en fibra y agua, perfecto para desintoxicar y reducir la hinchazón.')">Ver detalles</button></div></div></div>
+</div>
+
+  <!-- CEREALES -->
+<h2 class="text-success mt-4"><strong style="color: #ffcd7c;-webkit-text-stroke-width: 1.5px;-webkit-text-stroke-color: black ;font-size: 50px; font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif  ;letter-spacing: 2.8px;">Cereales y Granos</strong> </h2></h2>
+<div class="row g-4 categoria" id="cereales">
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/avena.jpg" class="card-img-top"><div class="card-body text-center"><h5>Avena</h5><p>S/ 7.50</p><button class="btn btn-primary" onclick="verDetalle('Avena',7.5,'avena.jpg','Zona: Lima | Alta en fibra, reduce el colesterol y ayuda a controlar el peso de forma saludable.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/quinua.jpg" class="card-img-top"><div class="card-body text-center"><h5>Quinua</h5><p>S/ 9.00</p><button class="btn btn-primary" onclick="verDetalle('Quinua',9,'quinua.jpg','Zona: Cusco | Súper alimento con proteína completa, ideal para aumentar la energía y fortalecer los músculos.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/arroz.jpg" class="card-img-top"><div class="card-body text-center"><h5>Arroz</h5><p>S/ 5.00</p><button class="btn btn-primary" onclick="verDetalle('Arroz',5,'arroz.jpg','Zona: Lambayeque | Fuente esencial de carbohidratos, perfecto para obtener energía diaria y acompañar cualquier comida.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/canihua.jpg" class="card-img-top"><div class="card-body text-center"><h5>Cañihua</h5><p>S/ 10.00</p><button class="btn btn-primary" onclick="verDetalle('Cañihua',10,'canihua.jpg','Zona: Puno | Rica en proteína vegetal, ayuda al rendimiento físico y mejora la recuperación muscular.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/trigo.jpg" class="card-img-top"><div class="card-body text-center"><h5>Trigo</h5><p>S/ 8.00</p><button class="btn btn-primary" onclick="verDetalle('Trigo',8,'trigo.jpg','Zona: Lima | Excelente fuente de carbohidratos y fibra, ideal para una digestión saludable y energía sostenida.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/kiwicha.jpg" class="card-img-top"><div class="card-body text-center"><h5>Kiwicha</h5><p>S/ 12.00</p><button class="btn btn-primary" onclick="verDetalle('Kiwicha',12,'kiwicha.jpg','Zona: Cusco | Con alto contenido proteico y calcio, fortalece huesos y mejora el rendimiento mental.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/chia.jpg" class="card-img-top"><div class="card-body text-center"><h5>Chía</h5><p>S/ 15.00</p><button class="btn btn-primary" onclick="verDetalle('Chía',15,'chia.jpg','Zona: Arequipa | Rica en Omega-3, reduce la inflamación, cuida el corazón y mejora la piel.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/maiz.jpg" class="card-img-top"><div class="card-body text-center"><h5>Maíz morado</h5><p>S/ 6.00</p><button class="btn btn-primary" onclick="verDetalle('Maíz morado',6,'maiz.jpg','Zona: Cusco | Potente antioxidante natural, protege contra el envejecimiento y fortalece el sistema inmune.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/cuscus.jpg" class="card-img-top"><div class="card-body text-center"><h5>Cuscús</h5><p>S/ 14.00</p><button class="btn btn-primary" onclick="verDetalle('Cuscús',14,'cuscus.jpg','Zona: Lima | Rápido de preparar, ligero y nutritivo. Perfecto para dietas balanceadas y comidas saludables.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/harina.jpg" class="card-img-top"><div class="card-body text-center"><h5>Harina de Maíz</h5><p>S/ 9.00</p><button class="btn btn-primary" onclick="verDetalle('Harina de Maíz',9,'harina.jpg','Zona: Lima | Ideal para panes y postres naturales, aporta energía y vitaminas para un mejor bienestar diario.')">Ver detalles</button></div></div></div>
+
+</div>
+
+
+  <!-- ENVASADOS -->
+<h2 class="text-success mt-4"><strong style="color:  #7cb9fc;-webkit-text-stroke-width: 1.5px;-webkit-text-stroke-color: black ;font-size: 50px; font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif  ;letter-spacing: 2.8px;">Envasados</strong> </h2></h2></h2>
+<div class="row g-4 categoria" id="envasados">
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/mermelada.jpg" class="card-img-top"><div class="card-body text-center"><h5>Mermelada</h5><p>S/ 10.00</p><button class="btn btn-primary" onclick="verDetalle('Mermelada',10,'mermelada.jpg','Mermelada artesanal elaborada con fruta 100% natural. Sin colorantes ni preservantes. Ideal para desayunos saludables.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/miel.jpg" class="card-img-top"><div class="card-body text-center"><h5>Miel de abeja</h5><p>S/ 18.00</p><button class="btn btn-primary" onclick="verDetalle('Miel de abeja',18,'miel.jpg','Miel pura y natural, recolectada directamente de apicultores locales. Fortalece el sistema inmune y endulza de forma saludable.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/aceitunas.jpg" class="card-img-top"><div class="card-body text-center"><h5>Aceitunas</h5><p>S/ 12.00</p><button class="btn btn-primary" onclick="verDetalle('Aceitunas',12,'aceitunas.jpg','Aceitunas verdes seleccionadas a mano. Ricas en grasas saludables y perfectas para acompañar platos y piqueos.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/atun.jpg" class="card-img-top"><div class="card-body text-center"><h5>Atún en lata</h5><p>S/ 9.00</p><button class="btn btn-primary" onclick="verDetalle('Atún en lata',9,'atun.jpg','Alto contenido de proteína y Omega-3. Ideal para ensaladas, sándwiches y comidas rápidas y nutritivas.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/salsa.jpg" class="card-img-top"><div class="card-body text-center"><h5>Salsa de soja</h5><p>S/ 8.00</p><button class="btn btn-primary" onclick="verDetalle('Salsa de soja',8,'salsa.jpg','Salsa natural de gran sabor, ideal para realzar comidas orientales y marinar carnes. Baja en calorías.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/aceite.jpg" class="card-img-top"><div class="card-body text-center"><h5>Aceite de oliva</h5><p>S/ 25.00</p><button class="btn btn-primary" onclick="verDetalle('Aceite de oliva',25,'aceite.jpg','Aceite de oliva extra virgen premium. Rico en antioxidantes y perfecto para ensaladas y cocina gourmet.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/yogurt.jpg" class="card-img-top"><div class="card-body text-center"><h5>Yogurt</h5><p>S/ 6.00</p><button class="btn btn-primary" onclick="verDetalle('Yogurt',6,'yogurt.jpg','Yogurt natural con probióticos que mejoran la digestión y fortalecen la flora intestinal. Textura cremosa y deliciosa.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/mayonesa.jpg" class="card-img-top"><div class="card-body text-center"><h5>Mayonesa</h5><p>S/ 5.00</p><button class="btn btn-primary" onclick="verDetalle('Mayonesa',5,'mayonesa.jpg','Mayonesa casera con textura suave y sabor auténtico. Perfecta para hamburguesas, ensaladas y dips.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/vinagre.jpg" class="card-img-top"><div class="card-body text-center"><h5>Vinagre de manzana</h5><p>S/ 7.00</p><button class="btn btn-primary" onclick="verDetalle('Vinagre de manzana',7,'vinagre.jpg','Vinagre artesanal 100% natural. Ideal para ensaladas, desintoxicación y mejorar la digestión.')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/durazno.jpg" class="card-img-top"><div class="card-body text-center"><h5>Conserva de durazno</h5><p>S/ 13.00</p><button class="btn btn-primary" onclick="verDetalle('Conserva de durazno',13,'durazno.jpg','Conserva dulce y natural, sin colorantes ni preservantes. Perfecta para postres, desayunos o snacks saludables.')">Ver detalles</button></div></div></div>
+
+</div>
+
+
+  <!-- OTROS -->
+<h2 class="text-success mt-4"><strong style="color: #d177e0;-webkit-text-stroke-width: 1.5px;-webkit-text-stroke-color: black ;font-size: 50px; font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif  ;letter-spacing: 2.8px;">Otros / Utensilios</strong> </h2></h2></h2>
+<div class="row g-4 categoria" id="otros">
+
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/cucharones.jpg" class="card-img-top"><div class="card-body text-center"><h5>Cucharones de cocina</h5><p>S/ 40.00</p><button class="btn btn-primary" onclick="verDetalle('Cucharones de cocina',40,'cucharones.jpg','Juego completo de cucharones resistentes, ideales para todo tipo de cocina')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/cuchillo.jpg" class="card-img-top"><div class="card-body text-center"><h5>Juego de cuchillos</h5><p>S/ 50.00</p><button class="btn btn-primary" onclick="verDetalle('Juego de cuchillos',50,'cuchillo.jpg','Acero inoxidable, filo de alta precisión para cortes profesionales')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/jarra.jpg" class="card-img-top"><div class="card-body text-center"><h5>Jarra de vidrio</h5><p>S/ 18.00</p><button class="btn btn-primary" onclick="verDetalle('Jarra de vidrio',18,'jarra.jpg','Vidrio grueso y resistente a golpes y temperatura')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/bolsatela.jpg" class="card-img-top"><div class="card-body text-center"><h5>Bolsas de tela</h5><p>S/ 10.00</p><button class="btn btn-primary" onclick="verDetalle('Bolsas de tela',10,'bolsatela.jpg','Reutilizables y ecológicas, perfectas para compras diarias')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/taper.jpg" class="card-img-top"><div class="card-body text-center"><h5>Taper de vidrio</h5><p>S/ 12.00</p><button class="btn btn-primary" onclick="verDetalle('Taper de vidrio',12,'taper.jpg','Envase hermético ideal para conservar alimentos frescos')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/tabla.jpg" class="card-img-top"><div class="card-body text-center"><h5>Tabla de picar</h5><p>S/ 20.00</p><button class="btn btn-primary" onclick="verDetalle('Tabla de picar',20,'tabla.jpg','Fabricada en bambú antibacteriano, resistente y duradera')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/colador.jpg" class="card-img-top"><div class="card-body text-center"><h5>Colador metálico</h5><p>S/ 16.00</p><button class="btn btn-primary" onclick="verDetalle('Colador metálico',16,'colador.jpg','Acero inoxidable, ideal para pastas, verduras y más')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/termo.jpg" class="card-img-top"><div class="card-body text-center"><h5>Termo ecológico</h5><p>S/ 35.00</p><button class="btn btn-primary" onclick="verDetalle('Termo ecológico',35,'termo.jpg','Acero térmico, mantiene bebidas frías y calientes por horas')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/batidor.jpg" class="card-img-top"><div class="card-body text-center"><h5>Batidor manual</h5><p>S/ 11.00</p><button class="btn btn-primary" onclick="verDetalle('Batidor manual',11,'batidor.jpg','Acero reforzado, ideal para postres y recetas caseras')">Ver detalles</button></div></div></div>
+  <div class="col-md-4 cardProducto"><div class="card"><img src="productos/rodillo.jpg" class="card-img-top"><div class="card-body text-center"><h5>Rodillo de madera</h5><p>S/ 15.00</p><button class="btn btn-primary" onclick="verDetalle('Rodillo de madera',15,'rodillo.jpg','Madera pulida, perfecto para repostería y pan artesanal')">Ver detalles</button></div></div></div>
+</div>
+</div>
+<p></p>
+<button class="btn btn-secondary mb-3" id="volverInicio" onclick="mostrarTodo()">Volver arriba</button>
+<!-- MODAL -->
+<div class="modal fade" id="modalDetalle">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <img id="modalImg" class="w-100 mb-3 rounded">
+      <h3 id="modalNombre"></h3>
+      <p id="modalDescripcion"></p>
+      <h5 class="text-success" id="modalPrecio"></h5>
+      <button class="btn btn-success w-100 mt-3" id="btnAgregarModal">Agregar al carrito</button>
+      <p id="mensajeAgregado" class="text-success mt-2 fw-bold"></p>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="Js/usuario.js"></script>
+<script src="Js/productos.js"></script>
+
+</body>
+</html>
+
+
+
